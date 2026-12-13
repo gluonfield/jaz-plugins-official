@@ -1,0 +1,29 @@
+{
+  "name": "mistral",
+  "displayName": "Mistral Studio",
+  "description": "Manage document libraries, skills and workflows in Mistral Studio.",
+  "category": "ai",
+  "author": "Mistral AI",
+  "homepage": "https://docs.mistral.ai/resources/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.mistral.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MISTRAL_MCP_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "MISTRAL_MCP_API_KEY",
+          "description": "Mistral Studio API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

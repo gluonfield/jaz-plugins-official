@@ -1,0 +1,17 @@
+{
+  "name": "klaviyo",
+  "displayName": "Klaviyo",
+  "description": "Explore customer profiles, segments, campaigns and marketing performance.",
+  "category": "marketing",
+  "author": "Klaviyo",
+  "homepage": "https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.klaviyo.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "data-commons",
+  "displayName": "Data Commons",
+  "description": "Look up places and compare public statistics over time.",
+  "category": "data",
+  "author": "Data Commons",
+  "homepage": "https://docs.datacommons.org/mcp/run_tools.html",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.datacommons.org/mcp",
+      "headers": {
+        "X-API-Key": "${DATA_COMMONS_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "DATA_COMMONS_API_KEY",
+          "description": "Data Commons API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

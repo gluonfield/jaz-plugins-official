@@ -1,0 +1,17 @@
+{
+  "name": "lucid",
+  "displayName": "Lucid",
+  "description": "Find Lucid documents and create diagrams and whiteboards.",
+  "category": "design",
+  "author": "Lucid",
+  "homepage": "https://help.lucid.co/hc/en-us/articles/42578801807508-Integrate-Lucid-with-AI-tools-using-the-Lucid-MCP-server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.lucid.app/mcp"
+    }
+  }
+}

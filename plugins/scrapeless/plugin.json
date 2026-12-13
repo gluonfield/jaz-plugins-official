@@ -1,0 +1,29 @@
+{
+  "name": "scrapeless",
+  "displayName": "Scrapeless",
+  "description": "Crawl sites and extract page content and search results.",
+  "category": "data",
+  "author": "Scrapeless",
+  "homepage": "https://docs.scrapeless.com/en/docs/developer-tools/scrapeless-mcp/authentication-transports/",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.scrapeless.com/mcp",
+      "headers": {
+        "x-api-token": "${SCRAPELESS_KEY}"
+      },
+      "variables": [
+        {
+          "name": "SCRAPELESS_KEY",
+          "description": "Scrapeless API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

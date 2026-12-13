@@ -1,0 +1,17 @@
+{
+  "name": "miro",
+  "displayName": "Miro",
+  "description": "Read boards and create diagrams, sticky notes and connectors.",
+  "category": "design",
+  "author": "Miro",
+  "homepage": "https://developers.miro.com/docs/connecting-to-miro-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.miro.com/"
+    }
+  }
+}

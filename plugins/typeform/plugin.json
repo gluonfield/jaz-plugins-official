@@ -1,0 +1,17 @@
+{
+  "name": "typeform",
+  "displayName": "Typeform",
+  "description": "Create forms and analyze responses in your US Typeform account.",
+  "category": "productivity",
+  "author": "Typeform",
+  "homepage": "https://help.typeform.com/hc/en-us/articles/50533862636308-Connect-Typeform-to-your-AI-with-the-Typeform-MCP-server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.typeform.com/mcp"
+    }
+  }
+}

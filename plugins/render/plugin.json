@@ -1,0 +1,29 @@
+{
+  "name": "render",
+  "displayName": "Render",
+  "description": "Inspect services and deployments, read logs and query databases.",
+  "category": "cloud",
+  "author": "Render",
+  "homepage": "https://render.com/agents/claude-desktop",
+  "logo": "./assets/icon.svg",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.render.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${RENDER_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "RENDER_API_KEY",
+          "description": "Render API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

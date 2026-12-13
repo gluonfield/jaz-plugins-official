@@ -1,0 +1,17 @@
+{
+  "name": "digitalocean",
+  "displayName": "DigitalOcean",
+  "description": "Manage Droplets, apps, databases and other DigitalOcean resources.",
+  "category": "cloud",
+  "author": "DigitalOcean",
+  "homepage": "https://docs.digitalocean.com/reference/mcp/configure-mcp/",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.digitalocean.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "twilio-docs",
+  "displayName": "Twilio Docs",
+  "description": "Search Twilio documentation for messaging, voice and API integration guides.",
+  "category": "developer-tools",
+  "author": "Twilio",
+  "homepage": "https://www.twilio.com/docs/ai/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "org",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.twilio.com/docs"
+    }
+  },
+  "mcpAuth": "public"
+}

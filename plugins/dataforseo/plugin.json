@@ -1,0 +1,17 @@
+{
+  "name": "dataforseo",
+  "displayName": "DataForSEO",
+  "description": "Research keywords, search results, backlinks and competitors.",
+  "category": "analytics",
+  "author": "DataForSEO",
+  "homepage": "https://dataforseo.com/help-center/connecting-the-remote-dataforseo-mcp-server-using-oauth",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.dataforseo.com/v3/mcp"
+    }
+  }
+}

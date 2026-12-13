@@ -1,0 +1,17 @@
+{
+  "name": "todoist",
+  "displayName": "Todoist",
+  "description": "Organize tasks, projects, due dates and priorities.",
+  "category": "productivity",
+  "author": "Doist",
+  "homepage": "https://developer.todoist.com/api/v1/",
+  "logo": "./assets/icon.svg",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://ai.todoist.net/mcp"
+    }
+  }
+}

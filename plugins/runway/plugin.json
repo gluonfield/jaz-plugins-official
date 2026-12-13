@@ -1,0 +1,17 @@
+{
+  "name": "runway",
+  "displayName": "Runway",
+  "description": "Generate and edit videos and images with Runway workspace credits.",
+  "category": "ai",
+  "author": "Runway",
+  "homepage": "https://help.runwayml.com/hc/en-us/articles/51931843164691-Connecting-to-Runway-MCP",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.runwayml.com/mcp"
+    }
+  }
+}

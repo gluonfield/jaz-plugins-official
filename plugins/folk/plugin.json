@@ -1,0 +1,17 @@
+{
+  "name": "folk",
+  "displayName": "folk CRM",
+  "description": "Manage contacts, companies, pipelines, tasks and notes.",
+  "category": "crm",
+  "author": "folk",
+  "homepage": "https://developer.folk.app/mcp/connect",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.folk.app/mcp"
+    }
+  }
+}

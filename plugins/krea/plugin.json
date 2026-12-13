@@ -1,0 +1,17 @@
+{
+  "name": "krea",
+  "displayName": "Krea",
+  "description": "Generate and edit images and videos.",
+  "category": "ai",
+  "author": "Krea",
+  "homepage": "https://www.krea.ai/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.krea.ai/mcp"
+    }
+  }
+}

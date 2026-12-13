@@ -1,0 +1,17 @@
+{
+  "name": "assemblyai",
+  "displayName": "AssemblyAI",
+  "description": "Transcribe audio and summarize or ask questions about transcripts.",
+  "category": "ai",
+  "author": "AssemblyAI",
+  "homepage": "https://www.assemblyai.com/changelog",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.assemblyai.com/mcp"
+    }
+  }
+}

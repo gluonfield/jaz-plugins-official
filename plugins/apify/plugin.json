@@ -1,0 +1,17 @@
+{
+  "name": "apify",
+  "displayName": "Apify",
+  "description": "Find and run Apify Actors to collect web data and read datasets.",
+  "category": "ai",
+  "author": "Apify",
+  "homepage": "https://docs.apify.com/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.apify.com"
+    }
+  }
+}

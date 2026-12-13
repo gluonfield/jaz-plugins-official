@@ -1,0 +1,17 @@
+{
+  "name": "polar",
+  "displayName": "Polar",
+  "description": "Manage digital products, orders, subscriptions and customers.",
+  "category": "commerce",
+  "author": "Polar",
+  "homepage": "https://polar.sh/integrate",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.polar.sh/mcp/polar-mcp"
+    }
+  }
+}

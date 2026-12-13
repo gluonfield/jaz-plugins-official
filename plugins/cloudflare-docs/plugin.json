@@ -1,0 +1,18 @@
+{
+  "name": "cloudflare-docs",
+  "displayName": "Cloudflare Docs",
+  "description": "Search Cloudflare documentation for product guides and API references.",
+  "category": "developer-tools",
+  "author": "Cloudflare",
+  "homepage": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "org",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    }
+  },
+  "mcpAuth": "public"
+}

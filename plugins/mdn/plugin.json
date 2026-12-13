@@ -1,0 +1,18 @@
+{
+  "name": "mdn",
+  "displayName": "MDN Web Docs",
+  "description": "Look up web APIs, browser compatibility and development guides.",
+  "category": "developer-tools",
+  "author": "Mozilla",
+  "homepage": "https://developer.mozilla.org/en-US/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "org",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.mdn.mozilla.net/"
+    }
+  },
+  "mcpAuth": "public"
+}

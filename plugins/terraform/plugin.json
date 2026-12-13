@@ -1,0 +1,29 @@
+{
+  "name": "terraform",
+  "displayName": "HCP Terraform",
+  "description": "Explore organizations, workspaces and Terraform registries.",
+  "category": "cloud",
+  "author": "HashiCorp",
+  "homepage": "https://developer.hashicorp.com/terraform/cloud-docs/integrations/mcp-server",
+  "logo": "./assets/icon.svg",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.terraform.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${HCP_TERRAFORM_TOKEN}"
+      },
+      "variables": [
+        {
+          "name": "HCP_TERRAFORM_TOKEN",
+          "description": "HCP Terraform API token",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

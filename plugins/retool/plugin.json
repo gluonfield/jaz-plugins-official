@@ -1,0 +1,17 @@
+{
+  "name": "retool",
+  "displayName": "Retool",
+  "description": "Inspect Retool workflows, blocks and run history.",
+  "category": "developer-tools",
+  "author": "Retool",
+  "homepage": "https://docs.retool.com/workflows/guides/mcp",
+  "logo": "./assets/icon.svg",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.retool.com/mcp"
+    }
+  }
+}

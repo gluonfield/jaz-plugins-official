@@ -1,0 +1,29 @@
+{
+  "name": "ahrefs",
+  "displayName": "Ahrefs",
+  "description": "Analyze backlinks, keywords, organic traffic and competing domains.",
+  "category": "analytics",
+  "author": "Ahrefs",
+  "homepage": "https://docs.ahrefs.com/en/mcp/docs/manus",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.ahrefs.com/mcp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AHREFS_MCP_TOKEN}"
+      },
+      "variables": [
+        {
+          "name": "AHREFS_MCP_TOKEN",
+          "description": "Ahrefs MCP token",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

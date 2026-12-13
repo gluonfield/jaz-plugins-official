@@ -1,0 +1,17 @@
+{
+  "name": "fellow",
+  "displayName": "Fellow",
+  "description": "Search meeting notes, transcripts and action items.",
+  "category": "meetings",
+  "author": "Fellow",
+  "homepage": "https://help.fellow.ai/en/articles/12622641-fellow-s-mcp-server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://fellow.app/mcp"
+    }
+  }
+}

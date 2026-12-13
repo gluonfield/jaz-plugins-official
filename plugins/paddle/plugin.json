@@ -1,0 +1,17 @@
+{
+  "name": "paddle",
+  "displayName": "Paddle",
+  "description": "Inspect live subscriptions, customers, transactions and billing data.",
+  "category": "commerce",
+  "author": "Paddle",
+  "homepage": "https://developer.paddle.com/sdks/ai/paddle-mcp/",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.paddle.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sentry",
+  "displayName": "Sentry",
+  "description": "Investigate application errors, stack traces and releases.",
+  "category": "developer-tools",
+  "author": "Sentry",
+  "homepage": "https://blog.sentry.io/smarter-debugging-sentry-mcp-cursor/",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fivetran",
+  "displayName": "Fivetran",
+  "description": "Inspect connections, manage data syncs and troubleshoot pipelines.",
+  "category": "data",
+  "author": "Fivetran",
+  "homepage": "https://fivetran.com/docs/mcp-server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.fivetran.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "dagster",
+  "displayName": "Dagster+",
+  "description": "Inspect data assets, runs and failures in the US region.",
+  "category": "data",
+  "author": "Dagster",
+  "homepage": "https://dagster.io/docs/getting-started/ai-tools/dagster-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.agent.dagster.cloud/mcp"
+    }
+  }
+}

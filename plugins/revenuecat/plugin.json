@@ -1,0 +1,17 @@
+{
+  "name": "revenuecat",
+  "displayName": "RevenueCat",
+  "description": "Inspect subscription metrics and manage products, offerings and entitlements.",
+  "category": "commerce",
+  "author": "RevenueCat",
+  "homepage": "https://www.revenuecat.com/docs/tools/mcp/setup",
+  "logo": "./assets/icon.svg",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.revenuecat.ai/mcp"
+    }
+  }
+}

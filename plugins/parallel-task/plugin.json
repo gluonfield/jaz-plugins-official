@@ -1,0 +1,17 @@
+{
+  "name": "parallel-task",
+  "displayName": "Parallel Task",
+  "description": "Run long-form web research tasks and retrieve structured findings.",
+  "category": "ai",
+  "author": "Parallel Web Systems",
+  "homepage": "https://docs.parallel.ai/integrations/mcp/task-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://task-mcp.parallel.ai/mcp"
+    }
+  }
+}

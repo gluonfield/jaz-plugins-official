@@ -1,0 +1,17 @@
+{
+  "name": "coda",
+  "displayName": "Coda",
+  "description": "Find docs and work with pages, tables and rows.",
+  "category": "productivity",
+  "author": "Coda",
+  "homepage": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://coda.io/apis/mcp"
+    }
+  }
+}

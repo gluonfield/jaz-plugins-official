@@ -1,0 +1,17 @@
+{
+  "name": "hive",
+  "displayName": "Hive",
+  "description": "Find tasks, create actions and update projects.",
+  "category": "productivity",
+  "author": "Hive",
+  "homepage": "https://help.hive.com/en/articles/17757201-connect-your-own-ai-tool-to-hive-with-the-hive-mcp-server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://hive-mind.hive.com/mcp"
+    }
+  }
+}

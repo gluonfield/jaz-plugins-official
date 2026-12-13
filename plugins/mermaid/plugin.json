@@ -1,0 +1,17 @@
+{
+  "name": "mermaid",
+  "displayName": "Mermaid Chart",
+  "description": "Validate Mermaid syntax and render diagrams as PNG or SVG.",
+  "category": "design",
+  "author": "Mermaid Chart",
+  "homepage": "https://mermaid.ai/docs/ai/mcp-server",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.mermaid.ai/mcp"
+    }
+  }
+}

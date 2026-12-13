@@ -1,0 +1,17 @@
+{
+  "name": "trigger-dev",
+  "displayName": "Trigger.dev",
+  "description": "Trigger background tasks and inspect runs, deployments and failures.",
+  "category": "developer-tools",
+  "author": "Trigger.dev",
+  "homepage": "https://trigger.dev/changelog/remote-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.trigger.dev/mcp"
+    }
+  }
+}

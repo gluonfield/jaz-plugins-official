@@ -1,0 +1,18 @@
+{
+  "name": "openai-docs",
+  "displayName": "OpenAI Developer Docs",
+  "description": "Search OpenAI documentation and inspect API endpoints and schemas.",
+  "category": "developer-tools",
+  "author": "OpenAI",
+  "homepage": "https://developers.openai.com/learn/docs-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "org",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://developers.openai.com/mcp"
+    }
+  },
+  "mcpAuth": "public"
+}

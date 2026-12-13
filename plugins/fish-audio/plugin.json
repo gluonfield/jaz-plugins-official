@@ -1,0 +1,17 @@
+{
+  "name": "fish-audio",
+  "displayName": "Fish Audio",
+  "description": "Create voiceovers, images, videos and avatars.",
+  "category": "ai",
+  "author": "Fish Audio",
+  "homepage": "https://fish.audio/mcp/",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.fish.audio/mcp"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fal",
+  "displayName": "fal",
+  "description": "Find, run and chain generative models for images, video and audio.",
+  "category": "ai",
+  "author": "fal",
+  "homepage": "https://fal.ai/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.fal.ai/mcp-relay"
+    }
+  }
+}

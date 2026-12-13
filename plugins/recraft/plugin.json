@@ -1,0 +1,17 @@
+{
+  "name": "recraft",
+  "displayName": "Recraft",
+  "description": "Generate and edit raster images, vector illustrations and icons.",
+  "category": "design",
+  "author": "Recraft",
+  "homepage": "https://www.recraft.ai/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.recraft.ai/mcp"
+    }
+  }
+}

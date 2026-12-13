@@ -1,0 +1,17 @@
+{
+  "name": "make",
+  "displayName": "Make",
+  "description": "Find and run automation scenarios in Make.",
+  "category": "productivity",
+  "author": "Make",
+  "homepage": "https://developers.make.com/mcp-server/connect-using-oauth",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.make.com/v2"
+    }
+  }
+}

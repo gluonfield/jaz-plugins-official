@@ -1,0 +1,29 @@
+{
+  "name": "scrapingbee",
+  "displayName": "ScrapingBee",
+  "description": "Extract web pages, search results and product details.",
+  "category": "data",
+  "author": "ScrapingBee",
+  "homepage": "https://www.scrapingbee.com/documentation/remote-mcp/",
+  "logo": "./assets/icon.svg",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.scrapingbee.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SCRAPINGBEE_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "SCRAPINGBEE_API_KEY",
+          "description": "ScrapingBee API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "heygen",
+  "displayName": "HeyGen",
+  "description": "Create avatar videos and translate existing videos.",
+  "category": "ai",
+  "author": "HeyGen Technologies",
+  "homepage": "https://www.heygen.com/model-context-protocol",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.heygen.com/mcp/v1/"
+    }
+  }
+}

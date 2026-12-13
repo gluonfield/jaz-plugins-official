@@ -1,0 +1,29 @@
+{
+  "name": "brevo",
+  "displayName": "Brevo",
+  "description": "Manage contacts, campaigns and transactional email.",
+  "category": "crm",
+  "author": "Brevo",
+  "homepage": "https://developers.brevo.com/docs/integration-guide",
+  "logo": "./assets/icon.svg",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.brevo.com/v1/brevo/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BREVO_MCP_KEY}"
+      },
+      "variables": [
+        {
+          "name": "BREVO_MCP_KEY",
+          "description": "Brevo MCP key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

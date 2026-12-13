@@ -1,0 +1,17 @@
+{
+  "name": "browserless",
+  "displayName": "Browserless",
+  "description": "Automate browser sessions and capture page content and screenshots.",
+  "category": "developer-tools",
+  "author": "Browserless",
+  "homepage": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+  "logo": "./assets/icon.svg",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.browserless.io/mcp"
+    }
+  }
+}

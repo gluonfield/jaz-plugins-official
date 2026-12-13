@@ -1,0 +1,17 @@
+{
+  "name": "clickhouse",
+  "displayName": "ClickHouse Cloud",
+  "description": "Explore schemas and run analytical SQL queries on ClickHouse Cloud.",
+  "category": "data",
+  "author": "ClickHouse",
+  "homepage": "https://clickhouse.com/docs/products/cloud/features/ai-ml/mcp/remote-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.clickhouse.cloud/mcp"
+    }
+  }
+}

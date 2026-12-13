@@ -2,7 +2,7 @@
 
 Official plugin marketplace for Jaz.
 
-## Included plugins
+## Shared plugins
 
 - **Tasks** (`plugins/tasks`) — Jaz Tasks remote MCP server (`https://tasks.jaz.chat/mcp`).
 - **Customer Relationship Management** (`plugins/crm`) — Jaz CRM remote MCP server (`https://crm.jaz.chat/mcp`).
@@ -13,10 +13,10 @@ Official plugin marketplace for Jaz.
 
 ## Provider plugins
 
-The shared manifest supports existing Jaz and Cloud clients. Updated Jaz also loads the provider extension from this repository. [Shared catalog](.agents/plugins/marketplace.json) · [Provider catalog](.jaz-plugin/marketplace.json)
+Jaz Local and Cloud read the shared catalog and the provider catalog together. Add new providers only to the provider catalog. [Shared catalog](.agents/plugins/marketplace.json) · [Provider catalog](.jaz-plugin/marketplace.json)
 
 - OAuth plugins use the publisher's Streamable HTTP endpoint and published OAuth metadata for PKCE and dynamic registration.
-- Public plugins expose tools without credentials. API-key plugins use the provider's documented header and prompt for a key after installation in Jaz Local.
+- Public plugins expose tools without credentials. API-key plugins use the provider's documented header. Local collects the key on the device. Cloud stores a separate encrypted key per user.
 - Skills are packaged with their upstream revision and license.
 
 Provider logos are bundled in each plugin package. Artwork sources and live discovery evidence are recorded by plugin ID. The OAuth evidence covers public metadata before sign-in. [Evidence](catalog-evidence.json)

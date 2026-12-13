@@ -1,0 +1,29 @@
+{
+  "name": "excalidraw",
+  "displayName": "Excalidraw+",
+  "description": "Draw diagrams and work with scenes in your Excalidraw+ workspace.",
+  "category": "design",
+  "author": "Excalidraw",
+  "homepage": "https://plus.excalidraw.com/docs/mcp/getting-started",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.excalidraw.com/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EXCALIDRAW_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "EXCALIDRAW_API_KEY",
+          "description": "Excalidraw+ workspace API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

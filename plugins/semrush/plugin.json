@@ -1,0 +1,29 @@
+{
+  "name": "semrush",
+  "displayName": "Semrush",
+  "description": "Research domains, search rankings and keyword opportunities.",
+  "category": "analytics",
+  "author": "Semrush",
+  "homepage": "https://developer.semrush.com/api/v4/semrush-mcp/server-setup/",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.semrush.com/v2/mcp",
+      "headers": {
+        "Authorization": "Apikey ${SEMRUSH_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "SEMRUSH_API_KEY",
+          "description": "Semrush API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}

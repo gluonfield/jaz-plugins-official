@@ -1,0 +1,17 @@
+{
+  "name": "nuclino",
+  "displayName": "Nuclino",
+  "description": "Search team documentation and create or update pages.",
+  "category": "productivity",
+  "author": "Nuclino",
+  "homepage": "https://help.nuclino.com/70af7f4f-connect-nuclino-to-ai-assistants-with-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://api.nuclino.com/mcp"
+    }
+  }
+}

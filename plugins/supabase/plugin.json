@@ -1,0 +1,17 @@
+{
+  "name": "supabase",
+  "displayName": "Supabase",
+  "description": "Inspect projects, query PostgreSQL and manage migrations and Edge Functions.",
+  "category": "data",
+  "author": "Supabase",
+  "homepage": "https://supabase.com/docs/guides/ai-tools/mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+    }
+  }
+}

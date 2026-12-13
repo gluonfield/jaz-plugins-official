@@ -1,0 +1,17 @@
+{
+  "name": "magnific",
+  "displayName": "Magnific",
+  "description": "Search the Freepik asset library and generate and edit images and videos.",
+  "category": "design",
+  "author": "Magnific",
+  "homepage": "https://www.magnific.com/ai/docs/magnific-mcp",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.magnific.com"
+    }
+  }
+}

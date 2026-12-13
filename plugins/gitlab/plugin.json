@@ -1,0 +1,17 @@
+{
+  "name": "gitlab",
+  "displayName": "GitLab",
+  "description": "Search GitLab.com projects and work with issues, merge requests and pipelines.",
+  "category": "developer-tools",
+  "author": "GitLab",
+  "homepage": "https://docs.gitlab.com/user/model_context_protocol/mcp_server/",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://gitlab.com/api/v4/mcp"
+    }
+  }
+}

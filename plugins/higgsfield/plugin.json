@@ -1,0 +1,17 @@
+{
+  "name": "higgsfield",
+  "displayName": "Higgsfield",
+  "description": "Generate and edit images and videos using your Higgsfield workspace credits.",
+  "category": "ai",
+  "author": "Higgsfield",
+  "homepage": "https://higgsfield.ai/enterprise-help-center/platform/integrations",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.higgsfield.ai/mcp"
+    }
+  }
+}

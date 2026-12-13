@@ -87,8 +87,6 @@ class MarketplaceTest(unittest.TestCase):
                 titles.add(title)
                 categories.add(plugin["category"])
                 https(plugin["homepage"])
-                self.assertIn(plugin["execution"], {"cloud", "device"})
-                self.assertIn(plugin["privacy"], {"org", "personal"})
 
                 proof = evidence[name]
                 https(proof["source"])
@@ -96,6 +94,8 @@ class MarketplaceTest(unittest.TestCase):
                 servers = plugin.get("mcpServers")
                 auth = plugin.get("mcpAuth")
                 self.assertIn(auth, (None, "public", "api_key"))
+                self.assertEqual(plugin["execution"], "device" if auth == "api_key" else "cloud")
+                self.assertEqual(plugin["privacy"], "personal" if servers and auth != "public" else "org")
                 if servers:
                     self.assertEqual(set(servers), {"main"})
                     server = servers["main"]
@@ -106,7 +106,7 @@ class MarketplaceTest(unittest.TestCase):
                     self.assertNotIn(endpoint, endpoints)
                     endpoints.add(endpoint)
                     if auth == "api_key":
-                        self.assertEqual(plugin["execution"], "device")
+                        self.assertEqual(set(server), {"type", "url", "headers", "variables"})
                         self.assertEqual(len(server["variables"]), 1)
                         config = server["variables"][0]
                         self.assertIs(config["required"], True)
@@ -116,8 +116,13 @@ class MarketplaceTest(unittest.TestCase):
                         self.assertNotIn(key, secrets)
                         secrets.add(key)
                         self.assertEqual(len(server["headers"]), 1)
-                        value = next(iter(server["headers"].values()))
-                        self.assertIn(value, (f"${{{key}}}", f"Bearer ${{{key}}}"))
+                        header, value = next(iter(server["headers"].items()))
+                        placeholder = f"${{{key}}}"
+                        if header.lower() == "authorization":
+                            self.assertIn(value, (f"Bearer {placeholder}", f"Apikey {placeholder}"))
+                        else:
+                            self.assertRegex(header, r"^[A-Za-z][A-Za-z0-9-]+$")
+                            self.assertEqual(value, placeholder)
                     else:
                         self.assertEqual(set(server), {"type", "url"})
                         if auth == "public":
@@ -139,6 +144,7 @@ class MarketplaceTest(unittest.TestCase):
                         self.assertEqual(skill.resolve(), skill)
         self.assertEqual(set(evidence), names - LEGACY)
         self.assertGreaterEqual(len(evidence), 200)
+        self.assertEqual(names, {p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()})
         self.assertEqual(categories, CATEGORIES)
 
 if __name__ == "__main__":

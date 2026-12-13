@@ -1,0 +1,17 @@
+{
+  "name": "mubert",
+  "displayName": "Mubert",
+  "description": "Generate music tracks for videos, podcasts and other projects.",
+  "category": "ai",
+  "author": "Mubert",
+  "homepage": "https://mubert.com/blog/music-api-integration-streaming-pregenerated-caching",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://mcp.mubert.com/mcp"
+    }
+  }
+}

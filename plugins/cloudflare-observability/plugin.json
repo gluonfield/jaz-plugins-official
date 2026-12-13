@@ -1,0 +1,17 @@
+{
+  "name": "cloudflare-observability",
+  "displayName": "Cloudflare Workers Observability",
+  "description": "Query Workers logs and metrics to investigate requests and errors.",
+  "category": "cloud",
+  "author": "Cloudflare",
+  "homepage": "https://github.com/cloudflare/mcp-server-cloudflare/blob/main/README.md",
+  "logo": "./assets/icon.png",
+  "execution": "cloud",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://observability.mcp.cloudflare.com/mcp"
+    }
+  }
+}

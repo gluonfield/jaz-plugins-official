@@ -1,0 +1,29 @@
+{
+  "name": "stitch",
+  "displayName": "Google Stitch",
+  "description": "Generate interface designs, edit screens and manage design systems.",
+  "category": "design",
+  "author": "Google",
+  "homepage": "https://github.com/google-labs-code/stitch-skills/blob/main/README.md",
+  "logo": "./assets/icon.png",
+  "execution": "device",
+  "privacy": "personal",
+  "mcpServers": {
+    "main": {
+      "type": "http",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${STITCH_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "STITCH_API_KEY",
+          "description": "Google Stitch API key",
+          "required": true,
+          "secret": true
+        }
+      ]
+    }
+  },
+  "mcpAuth": "api_key"
+}
