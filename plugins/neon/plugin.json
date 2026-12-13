@@ -4,7 +4,8 @@
   "description": "Manage PostgreSQL projects and branches and run SQL queries.",
   "category": "data",
   "author": "Neon",
-  "homepage": "https://github.com/neondatabase/mcp-server-neon",
+  "homepage": "https://neon.com/docs/ai/neon-mcp-server",
+  "repository": "https://github.com/neondatabase/mcp-server-neon",
   "logo": "./assets/icon.png",
   "execution": "cloud",
   "privacy": "personal",
@@ -13,6 +14,5 @@
       "type": "http",
       "url": "https://mcp.neon.tech/mcp"
     }
-  },
-  "repository": "https://github.com/neondatabase/mcp-server-neon"
+  }
 }

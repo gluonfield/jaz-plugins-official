@@ -35,20 +35,44 @@ def https(url):
     return parsed
 
 class MarketplaceTest(unittest.TestCase):
+    def api_key_variable(self, server):
+        self.assertEqual(set(server), {"type", "url", "headers", "variables"})
+        self.assertEqual(len(server["variables"]), 1)
+        config = server["variables"][0]
+        self.assertEqual(set(config), {"name", "description", "required", "secret"})
+        self.assertIs(config["required"], True)
+        self.assertIs(config["secret"], True)
+        key = config["name"]
+        self.assertRegex(key, r"^[A-Z][A-Z0-9_]+$")
+        self.assertEqual(len(server["headers"]), 1)
+        header, value = next(iter(server["headers"].items()))
+        placeholder = f"${{{key}}}"
+        self.assertIn((header.lower(), value), {
+            ("authorization", f"Bearer {placeholder}"),
+            ("authorization", f"Apikey {placeholder}"),
+            ("x-api-key", placeholder),
+            ("x-api-token", placeholder),
+            ("x-goog-api-key", placeholder),
+        })
+        return key
+
     def test_packaged_catalog(self):
         shared = read(ROOT / ".agents/plugins/marketplace.json")["plugins"]
         extension = read(ROOT / ".jaz-plugin/marketplace.json")["plugins"]
         self.assertEqual({entry["name"] for entry in shared}, LEGACY)
         self.assertLessEqual(len(shared), 128)
         evidence = read(ROOT / "catalog-evidence.json")
-        names, titles, endpoints, secrets, categories = set(), set(), set(), set(), set()
+        self.assertCountEqual(evidence.keys(), (entry["name"] for entry in extension))
+        self.assertCountEqual(
+            (entry["name"] for entry in shared + extension),
+            (p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()),
+        )
+        titles, endpoints, secrets, categories = set(), set(), set(), set()
         for entry in shared + extension:
             name = entry["name"]
             with self.subTest(plugin=name):
                 self.assertIsNotNone(NAME.fullmatch(name))
                 self.assertLessEqual(len(name), 64)
-                self.assertNotIn(name, names)
-                names.add(name)
                 self.assertEqual(entry["source"], f"./plugins/{name}")
                 path = ROOT / "plugins" / name
                 self.assertEqual(path.resolve(), path)
@@ -78,6 +102,7 @@ class MarketplaceTest(unittest.TestCase):
                             endpoints.add((parsed.hostname, parsed.path.rstrip("/")))
                     continue
 
+                self.assertEqual(set(entry), {"name", "source"})
                 self.assertTrue(plugin["description"].strip())
                 self.assertTrue(plugin["author"].strip())
                 title = unicodedata.normalize("NFKC", plugin["displayName"]).casefold()
@@ -96,44 +121,6 @@ class MarketplaceTest(unittest.TestCase):
                 self.assertIn(auth, (None, "public", "api_key"))
                 self.assertEqual(plugin["execution"], "device" if auth == "api_key" else "cloud")
                 self.assertEqual(plugin["privacy"], "personal" if servers and auth != "public" else "org")
-                if servers:
-                    self.assertEqual(set(servers), {"main"})
-                    server = servers["main"]
-                    self.assertEqual(server["type"], "http")
-                    parsed = https(server["url"])
-                    self.assertFalse(parsed.query)
-                    endpoint = parsed.hostname, parsed.path.rstrip("/")
-                    self.assertNotIn(endpoint, endpoints)
-                    endpoints.add(endpoint)
-                    if auth == "api_key":
-                        self.assertEqual(set(server), {"type", "url", "headers", "variables"})
-                        self.assertEqual(len(server["variables"]), 1)
-                        config = server["variables"][0]
-                        self.assertIs(config["required"], True)
-                        self.assertIs(config["secret"], True)
-                        key = config["name"]
-                        self.assertRegex(key, r"^[A-Z][A-Z0-9_]+$")
-                        self.assertNotIn(key, secrets)
-                        secrets.add(key)
-                        self.assertEqual(len(server["headers"]), 1)
-                        header, value = next(iter(server["headers"].items()))
-                        placeholder = f"${{{key}}}"
-                        if header.lower() == "authorization":
-                            self.assertIn(value, (f"Bearer {placeholder}", f"Apikey {placeholder}"))
-                        else:
-                            self.assertRegex(header, r"^[A-Za-z][A-Za-z0-9-]+$")
-                            self.assertEqual(value, placeholder)
-                    else:
-                        self.assertEqual(set(server), {"type", "url"})
-                        if auth == "public":
-                            self.assertGreater(proof["listedTools"], 0)
-                        else:
-                            https(proof["resourceMetadata"])
-                            https(proof["authorizationMetadata"])
-                else:
-                    self.assertIsNone(auth)
-                    self.assertIn("skills", proof)
-
                 if "skills" in proof:
                     self.assertRegex(proof["skills"], SHA)
                     self.assertTrue((path / "LICENSE").is_file())
@@ -142,9 +129,31 @@ class MarketplaceTest(unittest.TestCase):
                     for skill in skills:
                         self.assertTrue(skill.read_text().startswith("---\n"))
                         self.assertEqual(skill.resolve(), skill)
-        self.assertEqual(set(evidence), names - LEGACY)
+
+                if not servers:
+                    self.assertIsNone(auth)
+                    self.assertIn("skills", proof)
+                    continue
+                self.assertEqual(set(servers), {"main"})
+                server = servers["main"]
+                self.assertEqual(server["type"], "http")
+                parsed = https(server["url"])
+                self.assertFalse(parsed.query)
+                endpoint = parsed.hostname, parsed.path.rstrip("/")
+                self.assertNotIn(endpoint, endpoints)
+                endpoints.add(endpoint)
+                if auth == "api_key":
+                    key = self.api_key_variable(server)
+                    self.assertNotIn(key, secrets)
+                    secrets.add(key)
+                    continue
+                self.assertEqual(set(server), {"type", "url"})
+                if auth == "public":
+                    self.assertGreater(proof["listedTools"], 0)
+                else:
+                    https(proof["resourceMetadata"])
+                    https(proof["authorizationMetadata"])
         self.assertGreaterEqual(len(evidence), 200)
-        self.assertEqual(names, {p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()})
         self.assertEqual(categories, CATEGORIES)
 
 if __name__ == "__main__":
