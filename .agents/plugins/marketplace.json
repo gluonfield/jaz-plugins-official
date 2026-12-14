@@ -48,7 +48,17 @@
     },
     {
       "name": "revit-view-extract",
-      "source": "./plugins/revit-view-extract",
+      "displayName": "Revit Viewer",
+      "description": "Read local Revit engineering data and explore saved meshes with linked element properties.",
+      "version": "0.1.2",
+      "category": "engineering",
+      "repository": "https://github.com/cambridgeadvancedsystems/revit-view-extract",
+      "logo": "./logos/revit-view-extract.svg",
+      "source": {
+        "source": "github",
+        "repo": "cambridgeadvancedsystems/revit-view-extract",
+        "sha": "484f23a45ac4ecf102010223fdba3f4f557090e8"
+      },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "NONE"

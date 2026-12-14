@@ -16,6 +16,7 @@ CATEGORIES = {
 }
 NAME = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*")
 SHA = re.compile(r"https://github\.com/[^/]+/[^/]+/tree/[a-f0-9]{40}")
+REPO = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+")
 
 def unique_fields(pairs):
     fields = {}
@@ -56,6 +57,17 @@ class MarketplaceTest(unittest.TestCase):
         })
         return key
 
+    def check_logo(self, logo):
+        self.assertEqual(logo.resolve(), logo)
+        image = logo.read_bytes()
+        self.assertLessEqual(len(image), 128 << 10)
+        if logo.suffix == ".svg":
+            self.assertEqual(ElementTree.fromstring(image).tag, "{http://www.w3.org/2000/svg}svg")
+        elif logo.suffix == ".png":
+            self.assertTrue(image.startswith(b"\x89PNG\r\n\x1a\n") and image[-8:-4] == b"IEND")
+        else:
+            self.assertTrue(image[:4] == b"RIFF" and image[8:12] == b"WEBP")
+
     def test_packaged_catalog(self):
         shared = read(ROOT / ".agents/plugins/marketplace.json")["plugins"]
         extension = read(ROOT / ".jaz-plugin/marketplace.json")["plugins"]
@@ -63,12 +75,26 @@ class MarketplaceTest(unittest.TestCase):
         self.assertLessEqual(len(shared), 128)
         evidence = read(ROOT / "catalog-evidence.json")
         self.assertCountEqual(evidence.keys(), (entry["name"] for entry in extension))
+        external = [entry for entry in shared if isinstance(entry["source"], dict)]
+        packaged = [entry for entry in shared + extension if entry not in external]
         self.assertCountEqual(
-            (entry["name"] for entry in shared + extension),
+            (entry["name"] for entry in packaged),
             (p.name for p in (ROOT / "plugins").iterdir() if p.is_dir()),
         )
+        self.assertCountEqual((entry["name"] for entry in external), (p.stem for p in (ROOT / "logos").iterdir()))
+        for entry in external:
+            with self.subTest(plugin=entry["name"]):
+                source = entry["source"]
+                self.assertEqual(set(source), {"source", "repo", "sha"})
+                self.assertEqual(source["source"], "github")
+                self.assertIsNotNone(REPO.fullmatch(source["repo"]))
+                self.assertRegex(source["sha"], r"^[a-f0-9]{40}$")
+                self.assertTrue(entry["displayName"].strip() and entry["description"].strip() and entry["version"].strip())
+                self.assertEqual(https(entry["repository"]).path, "/" + source["repo"])
+                self.assertRegex(entry["logo"], rf"^\./logos/{re.escape(entry['name'])}\.(svg|png|webp)$")
+                self.check_logo(ROOT / entry["logo"])
         titles, endpoints, secrets, categories = set(), set(), set(), set()
-        for entry in shared + extension:
+        for entry in packaged:
             name = entry["name"]
             with self.subTest(plugin=name):
                 self.assertIsNotNone(NAME.fullmatch(name))
@@ -83,16 +109,7 @@ class MarketplaceTest(unittest.TestCase):
                 self.assertEqual(plugin["name"], name)
                 logo_path = plugin.get("logo") or read(path / ".claude-plugin/plugin.json")["logo"]
                 self.assertRegex(logo_path, r"^\./assets/[^/]+\.(svg|png|webp)$")
-                logo = path / logo_path
-                self.assertEqual(logo.resolve(), logo)
-                image = logo.read_bytes()
-                self.assertLessEqual(len(image), 128 << 10)
-                if logo.suffix == ".svg":
-                    self.assertEqual(ElementTree.fromstring(image).tag, "{http://www.w3.org/2000/svg}svg")
-                elif logo.suffix == ".png":
-                    self.assertTrue(image.startswith(b"\x89PNG\r\n\x1a\n") and image[-8:-4] == b"IEND")
-                else:
-                    self.assertTrue(image[:4] == b"RIFF" and image[8:12] == b"WEBP")
+                self.check_logo(path / logo_path)
                 https(plugin.get("repository") or plugin["homepage"])
                 if name in LEGACY:
                     mcp_file = path / ".mcp.json"
