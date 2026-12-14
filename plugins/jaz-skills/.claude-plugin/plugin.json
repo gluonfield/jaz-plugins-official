@@ -7,7 +7,7 @@
   "author": {
     "name": "Jaz"
   },
-  "repository": "https://github.com/cambridgeadvancedsystems/jaz-plugins-official",
+  "repository": "https://github.com/gluonfield/jaz-plugins-official",
   "logo": "./assets/icon.svg",
   "keywords": ["skills", "jazmem", "research", "council", "review"]
 }

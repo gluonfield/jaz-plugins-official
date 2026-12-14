@@ -9,7 +9,7 @@
     "url": "https://zoom.us"
   },
   "homepage": "https://developers.zoom.us/docs/mcp/zoom-mcp-server/",
-  "repository": "https://github.com/cambridgeadvancedsystems/jaz-plugins-official",
+  "repository": "https://github.com/gluonfield/jaz-plugins-official",
   "logo": "./assets/icon.png",
   "keywords": ["zoom", "meetings", "recordings", "transcripts", "video"],
   "suggestedPrompts": [

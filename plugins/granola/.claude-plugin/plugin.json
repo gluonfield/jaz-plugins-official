@@ -9,7 +9,7 @@
     "url": "https://www.granola.ai"
   },
   "homepage": "https://www.granola.ai/mcp",
-  "repository": "https://github.com/cambridgeadvancedsystems/jaz-plugins-official",
+  "repository": "https://github.com/gluonfield/jaz-plugins-official",
   "logo": "./assets/icon.png",
   "keywords": ["granola", "meetings", "notes", "transcripts"],
   "suggestedPrompts": [

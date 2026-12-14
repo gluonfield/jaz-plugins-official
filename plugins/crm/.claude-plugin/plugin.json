@@ -8,7 +8,7 @@
     "name": "Jaz"
   },
   "homepage": "https://crm.jaz.chat",
-  "repository": "https://github.com/cambridgeadvancedsystems/jaz-plugins-official",
+  "repository": "https://github.com/gluonfield/jaz-plugins-official",
   "logo": "./assets/icon.svg",
   "keywords": ["crm", "contacts", "companies", "deals", "sales"],
   "suggestedPrompts": [
