@@ -1,73 +1,27 @@
 ---
 name: agent-council
-description: Run a council of independent Jaz agent threads on different models (Codex, Claude, Grok) to widen the search before committing to an answer or a plan. Use it for open-ended or exploratory work where more ideas and caught blind spots matter, such as "how could X be improved", architecture and product decisions, and ambiguous, high-stakes problems. Use it also when your own context is long and a fresh, independent view is worth the cost, and whenever the user asks for a council or for answers from several models. Skip it for narrow edits, factual lookups and tasks with one obvious answer.
+description: Run independent Jaz threads with strong, distinct models selected from the live catalog and synthesize their findings. Use for requested councils or multiple model perspectives, open-ended architecture and product decisions, and high-stakes questions where fresh analysis can catch blind spots. Skip for narrow edits and simple lookups.
 ---
 
 # Agent Council
 
-A council gives a problem to several strong agents that start with fresh context and come from different model families. Each brings different training, tools, failure modes and taste. Use them to maximise the surface area of ideas and to catch what you would miss, then choose. They are worth most before committing to an implementation, when the task is open-ended, and when your own context is long enough that your judgement may be dulled.
+A council gives the same problem to strong models working independently. Each seat is a full agent run, so convene one when more perspectives can change the outcome.
 
-Each seat is a full agent run at high effort, so a council costs real time and money. Convene one when better coverage can change the outcome; skip it when one careful pass would do.
+## Select the models
 
-## Roster
+1. Call `list_agent_options({})` to find candidates. Apply the user's model, provider, reasoning and cost overrides, and account for access and quota limits. If the shortlist leaves gaps, use any model search advertised by the catalog within those constraints.
+2. Rank eligible candidates by capability, flagship tier and task fit. Count the same base model once across aliases, variants, agents and routing providers. Select up to three models, giving comparably strong candidates from unrepresented model providers or families priority. Break ties in favor of families outside your own.
+3. Pass the user's required effort as `thinking` where it applies, otherwise use the highest setting the model supports in `reasoning.efforts`. Leave `thinking` unset when the model has no selectable effort.
 
-Seat the latest flagship model each agent offers: check `list_agent_options({})`, pick the newest model in each family, and run it at `xhigh`. When the user's standing instructions name a model for a family, use that one. If a family has no seat available, report it.
+## Run the council
 
-- Default seats: Codex, Claude and Grok.
-- Optional fourth base model: the latest Gemini through agent `codex` with modelProvider `openrouter`, thinking `high`. OpenRouter bills per token, so seat it only when coverage matters more than cost.
+- Give each seat the same self-contained task with the goal, inputs, file paths and expected result. Ask for evidence, assumptions, confidence, risks and what would change the conclusion. Encourage calculations, scripts or other verification when they help.
+- Reuse an idle thread when its model and effort match and it can still give an independent view. Otherwise call `create_thread` for each authorized seat with the catalog's agent name, exact model ID, a task-specific slug and the prompt. Pass the model's `model_provider` as `modelProvider` when supplied. Seats that edit code need `worktree: true` and disjoint file scopes.
+- Use returned `threadId` values with `wait_threads` and `read_thread`. `wait_threads` waits up to 50 seconds and can return when one seat finishes or needs input. Address seats that need input and continue waiting on active seats. Use `send_message_to_thread` for follow-ups and `stop_thread` to end a seat that is no longer useful.
+- If a seat cannot run, use the same selection rules to fill the vacancy. If fewer than three can run, report the coverage gap and proceed with the available perspectives. Do your own analysis while seats work.
 
-Prefer distinct base models, and seats from families other than your own; you already bring your own view. Do not seat the same base model twice. If only one other model is available, say the council degraded and critique your own answer hard.
+## Synthesize
 
-## Tool calls
-
-Council seats are saved Jaz threads:
-
-```text
-list_agent_options({})
-create_thread({"agent":"codex","model":"{LATEST_CODEX_MODEL}","thinking":"xhigh","slug":"bot-memory-codex","title":"Bot memory: Codex","prompt":"{TASK}"})
-create_thread({"agent":"claude","model":"{LATEST_CLAUDE_MODEL}","thinking":"xhigh","slug":"bot-memory-claude","title":"Bot memory: Claude","prompt":"{TASK}"})
-create_thread({"agent":"grok","model":"{LATEST_GROK_MODEL}","thinking":"xhigh","slug":"bot-memory-grok","title":"Bot memory: Grok","prompt":"{TASK}"})
-wait_threads({"targets":[{"threadId":"bot-memory-codex"},{"threadId":"bot-memory-claude"},{"threadId":"bot-memory-grok"}]})
-read_thread({"threadId":"bot-memory-codex"})
-send_message_to_thread({"threadId":"bot-memory-codex","prompt":"Verify this disagreement with evidence: ..."})
-```
-
-- Use task-specific slugs.
-- A thread does not see your conversation, so put the goal, inputs, file paths and what to report back into its prompt.
-- `wait_threads` returns as soon as any target finishes or needs input, and waits at most 50 seconds per call; call it again for the rest. A thread you created also reports back to you when it finishes, so you can end your turn instead of polling.
-- `send_message_to_thread` works only on an idle thread. Use `stop_thread` for a seat that is stuck or no longer needed.
-- Seats that edit code need `"worktree": true` and disjoint scopes.
-
-## Run
-
-1. Reuse existing council threads that already hold relevant context and use the roster models; otherwise create 3 seats, or 2 when availability is limited.
-2. Send each seat the same independent task. Do your own analysis while they work.
-3. Build a synthesis map, not a transcript: key claims, supporting evidence, contradictions, assumptions, gaps, and which seat exposed each item.
-4. Fill gaps. When evidence is missing, reasoning is weak or seats disagree, send targeted follow-ups that ask the best-placed seat to verify, calculate, inspect code or defend a specific claim.
-5. Synthesise one combined answer. Do not majority-vote or force convergence; combine coverage and keep useful minority views.
-
-Tell seats to:
-
-- Answer the original task completely.
-- Use source and code evidence where relevant.
-- Create intermediate files, scripts, calculations or probes when they help answer the question.
-- State assumptions, confidence, risks, and what would change the conclusion.
-- In a critique pass, adopt strong peer points, reject weak ones with reasons, and keep plausible minority views.
-
-Iterate actively: send corrections, ask follow-up questions, challenge weak claims, and push seats that miss evidence or get something wrong. The goal is the strongest final answer, not a polite transcript of first drafts.
-
-## Synthesis discipline
-
-- Treat seats as reasoning probes, not panelists to quote.
-- Merge overlapping points, drop duplicates, and make the final answer read as one coherent view.
-- Use each seat's unique contribution to repair blind spots: missing sources, alternative mechanisms, code paths, risks, counterexamples, implementation details or tests.
-- When seats disagree on facts, share the exact evidence and investigate; the dissenting seat may be right and you may be wrong.
-- Use later turns to improve coverage and correctness, not to steer seats toward the answer you expected.
-- If a disagreement stays unresolved, state the live crux and why it matters.
-- Do not write "Codex said / Claude said / Grok said" sections unless the user asks for individual reports or the disagreement itself is the deliverable.
-
-## Guardrails
-
-- Never let two seats edit the same files.
-- Mention failed or unavailable seats only when coverage suffers.
-- Lead the final answer with the integrated synthesis and an actionable conclusion. Add a short council note only when useful: roster, live disagreements, confidence, next check.
+1. Compare claims, supporting evidence, assumptions and blind spots across the reports and your own analysis.
+2. Give the best-placed seat a targeted follow-up when evidence is missing or conclusions conflict. Share the exact evidence and ask what it supports, including plausible dissenting views.
+3. Lead with one integrated answer and an actionable conclusion. Resolve disagreements by weighing the evidence. If a disagreement remains, explain the deciding question and why it matters. Give individual reports only when the user requests them or the disagreement itself is the deliverable.

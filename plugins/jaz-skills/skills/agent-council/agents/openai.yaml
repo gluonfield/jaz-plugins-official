@@ -1,7 +1,7 @@
 interface:
   display_name: "Agent Council"
-  short_description: "Run multiple agents, compare, and synthesize"
-  default_prompt: "Investigate this decision with an independent agent council and synthesize the result."
+  short_description: "Compare three strong, distinct models"
+  default_prompt: "Use $agent-council to investigate this decision with three strong, distinct models from the live Jaz catalog and synthesize their findings."
 
 policy:
   allow_implicit_invocation: true
